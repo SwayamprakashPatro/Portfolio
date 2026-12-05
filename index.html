@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- MODIFY (head): the browser-tab title, the search-engine description and the link-share preview text.
+     Keep each one a single line. theme-color = colour of the phone browser bar. -->
+    <title>Swayamprakash Patro | AI Developer and CS Student, Pune</title>
+    <meta
+      name="description"
+      content="Portfolio of Swayamprakash Patro: AI developer and CS (AI and Data Science) student in Pune. Machine learning, computer vision and full-stack projects, research and certifications."
+    />
+    <meta name="theme-color" content="#0b0c0e" />
+    <meta property="og:title" content="Swayamprakash Patro | AI Developer" />
+    <meta
+      property="og:description"
+      content="Machine learning, computer vision and full-stack projects, research and certifications."
+    />
+    <meta property="og:type" content="website" />
+    <!-- Favicon set (generated from the SP mark; files live in assets/icons/). MODIFY: replace the files, keep the names. -->
+    <link rel="icon" href="assets/icons/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="assets/icons/favicon-32.png"
+    />
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="assets/icons/site.webmanifest" />
+
+    <!-- Security: only this site's own files may load (no inline styles, no outside origins).
+     If you ever add an external script, font or API, add its origin here. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <!-- ============ STYLES ============
+     Order matters: later files win, so keep 13-responsive-phone.css last.
+     Each file starts with a banner that says what it controls. -->
+    <link rel="stylesheet" href="css/01-fonts.css" />
+    <link rel="stylesheet" href="css/02-theme-and-base.css" />
+    <link rel="stylesheet" href="css/03-navigation.css" />
+    <link rel="stylesheet" href="css/04-buttons-and-small-components.css" />
+    <link rel="stylesheet" href="css/05-stat-tiles.css" />
+    <link rel="stylesheet" href="css/06-hero.css" />
+    <link rel="stylesheet" href="css/07-section-layout.css" />
+    <link rel="stylesheet" href="css/08-about-experience-education.css" />
+    <link rel="stylesheet" href="css/09-projects.css" />
+    <link rel="stylesheet" href="css/10-research.css" />
+    <link rel="stylesheet" href="css/11-skills-and-certifications.css" />
+    <link rel="stylesheet" href="css/12-contact-and-footer.css" />
+    <link rel="stylesheet" href="css/13-responsive-phone.css" />
+
+    <script src="js/core/theme-init.js"></script>
+  </head>
+  <body>
+    <!-- ==================================================================
+     HOW TO EDIT THIS PAGE
+       MODIFY  = change the text / link / number right there.
+       COPY    = duplicate the whole block to add one more; delete a block to remove it.
+       KEEP    = leave alone (the scripts and styles look for it).
+
+     YOUR UPDATE CHECKLIST (search for the words in capitals to jump to each place)
+       1. PROFILE PHOTO ........ replace the file assets/images/profile.jpg (same name). Then edit its alt text (search "PROFILE PHOTO").
+       2. NAME / INTRO ......... hero section (search "MODIFY: your name", "MODIFY: intro paragraph").
+       3. JOB TITLES THAT TYPE . js/content/typed-roles.js
+       4. RESUME ............... replace assets/resume/Swayamprakash_Patro_Resume.pdf (same name). The button is under "HERO BUTTONS".
+       5. SOCIAL LINKS ......... "HERO BUTTONS" and "CONTACT" (GitHub, LinkedIn, email).
+       6. ABOUT / EXPERIENCE / EDUCATION text ... this file, sections of the same names.
+       7. PROJECTS ............. js/content/projects.js        (add a link to a project: live: / repo:)
+       8. RESEARCH PAPERS ...... js/content/papers.js          (add a paper, its PDF and its IEEE / publication link)
+       9. SKILLS + CERTIFICATES  js/content/skills-and-certs.js (certificate provider names fill the grey "Provider" pills)
+      10. FAVICON (tab icon) ... assets/icons/ (same file names)
+      11. FOOTER YEAR / NAME ... bottom of this file
+
+     Placeholders: grey dashed pills on the live site ("Live site link", "Source link", "Publication link",
+     "Provider", "Article coming soon") mean a link is still empty. They disappear when you fill it in the
+     content file named above. Nothing in this HTML file needs touching for them.
+
+     Do not add inline style attributes (the security policy blocks them); put styles in the css/ folder.
+     Icons: <i data-icon="python"></i>. All icon names are listed in js/core/icon-library.js.
+     ================================================================== -->
+    <div class="bgfx" aria-hidden="true"></div>
+    <!-- KEEP: page background glow -->
+
+    <!-- ================= NAVIGATION (KEEP the ids nav, cur, links, theme) ================= -->
+    <nav class="nav" id="nav" aria-label="Primary">
+      <div class="pill">
+        <a
+          class="brand"
+          href="#top"
+          aria-label="Swayamprakash Patro, back to top"
+          title="Back to top"
+          ><span class="mono"><span class="spx">SP</span></span
+          ><span>Swayamprakash</span></a
+        >
+        <span class="cur" id="cur" aria-hidden="true"></span>
+        <!-- MODIFY: NAV LINKS. COPY one <li> to add a link (href must match a section id below); delete one to remove it.
+         The first six show on desktop; the last one (class m-only) is the extra Contact link shown only on small screens. -->
+        <ul id="links">
+          <li>
+            <a href="#about" aria-label="About"
+              ><i data-icon="u_user"></i><span class="lbl">About</span></a
+            >
+          </li>
+          <li>
+            <a href="#projects" aria-label="Projects"
+              ><i data-icon="u_box"></i><span class="lbl">Projects</span></a
+            >
+          </li>
+          <li>
+            <a href="#experience" aria-label="Experience"
+              ><i data-icon="u_briefcase"></i
+              ><span class="lbl">Experience</span></a
+            >
+          </li>
+          <li>
+            <a href="#education" aria-label="Education"
+              ><i data-icon="u_cap"></i><span class="lbl">Education</span></a
+            >
+          </li>
+          <li>
+            <a href="#research" aria-label="Research"
+              ><i data-icon="u_flask"></i><span class="lbl">Research</span></a
+            >
+          </li>
+          <li>
+            <a href="#skills" aria-label="Skills and certifications"
+              ><i data-icon="u_layers"></i><span class="lbl">Skills</span></a
+            >
+          </li>
+          <li class="m-only">
+            <a href="#contact" aria-label="Contact"
+              ><i data-icon="u_mail"></i><span class="lbl">Contact</span></a
+            >
+          </li>
+        </ul>
+        <div class="nav-r">
+          <a class="btn primary sm hire" id="contactBtn" href="#contact"
+            ><i data-icon="u_mail"></i>Contact</a
+          >
+          <button
+            class="icon-btn"
+            id="theme"
+            type="button"
+            aria-label="Toggle light or dark theme"
+            title="Toggle theme"
+          >
+            <span id="ico-moon"><i data-icon="u_moon"></i></span
+            ><span id="ico-sun" hidden><i data-icon="u_sun"></i></span>
+          </button>
+        </div>
+        <div class="barclip"><div id="bar"></div></div>
+        <!-- scroll-progress line, hidden in css/03-navigation.css -->
+      </div>
+    </nav>
+
+    <main id="top">
+      <div class="wrap">
+        <!-- ================= HERO ================= -->
+        <header class="hero">
+          <div>
+            <!-- MODIFY: small status line -->
+            <span class="eyebrow hero-in"
+              ><span class="dot"></span>Open to internships · Pune, India</span
+            >
+            <p class="hi hero-in">Hi, I'm</p>
+            <!-- MODIFY: your name (keep the span structure; the script animates it) -->
+            <h1>
+              <span class="w"><span class="wi">Swayamprakash</span></span
+              ><br /><span class="w"><span class="wi grad">Patro</span></span>
+            </h1>
+            <!-- MODIFY: the typed job titles are in js/content/typed-roles.js (this line only shows the first one before typing starts) -->
+            <p class="role hero-in">
+              <i data-icon="u_sparkle"></i
+              ><span class="grad" id="typed">AI Developer</span
+              ><span class="caret"></span>
+            </p>
+            <!-- MODIFY: intro paragraph -->
+            <p class="lede hero-in">
+              I'm a CS student in Pune who likes making ideas real: a model that
+              predicts, an app people use, the pipeline that ships it. 15+
+              hackathons in, I'm still happiest when a rough sketch turns into
+              something that runs.
+            </p>
+            <!-- MODIFY: HERO BUTTONS. COPY or delete any button; they wrap on small screens by themselves.
+           class "xp" = icon only until hovered (then the label opens). Add class "end" to the first button
+           you want pushed to the far right edge (none is pushed now, so all buttons sit together). -->
+            <div class="cta hero-in">
+              <!-- MODIFY href: your GitHub profile / LinkedIn profile (the text after "GitHub" / "LinkedIn" is the visible label) -->
+              <a
+                class="btn mag"
+                href="https://github.com/SwayamprakashPatro"
+                target="_blank"
+                rel="noopener"
+                ><i data-icon="github"></i>GitHub</a
+              >
+              <a
+                class="btn mag"
+                href="https://in.linkedin.com/in/swayamprakashpatro"
+                target="_blank"
+                rel="noopener"
+                ><i data-icon="linkedin"></i>LinkedIn</a
+              >
+              <a
+                class="btn primary mag xp"
+                href="#contact"
+                aria-label="Get in touch"
+                ><i data-icon="u_send"></i
+                ><span class="t">Get in touch</span></a
+              >
+              <!-- RESUME BUTTON: to update, replace the PDF file in assets/resume/ keeping the name,
+             or MODIFY href here if you rename it. aria-label and the text in <span class="t"> are the hover label. -->
+              <a
+                class="btn mag xp"
+                href="assets/resume/Resume.pdf"
+                target="_blank"
+                rel="noopener"
+                aria-label="Resume"
+                ><i data-icon="u_download"></i><span class="t">Resume</span></a
+              >
+            </div>
+          </div>
+          <!-- MODIFY: PROFILE PHOTO + ORBIT ICONS. The photo is assets/images/profile.jpg (replace the file, keep the name).
+         COPY or delete any <span class="orb"> and the icons re-space themselves evenly. Icon names: js/core/icon-library.js -->
+          <div
+            class="orbit hero-photo"
+            id="orbit"
+            aria-label="Photo of Swayamprakash Patro surrounded by technologies he uses"
+          >
+            <div class="glow"></div>
+            <canvas id="net" aria-hidden="true"></canvas>
+            <!-- PROFILE PHOTO. To change it: save your new photo as assets/images/profile.jpg (square, about 520 x 520 px, under 300 KB).
+           MODIFY alt: a short description of the photo for screen readers. KEEP the rest. -->
+            <div class="me">
+              <img
+                alt="Portrait of Swayamprakash Patro"
+                src="assets/images/profile.png"
+              />
+            </div>
+            <span class="orb" title="Docker"
+              ><i data-icon="docker"></i><span class="tip">Docker</span></span
+            >
+            <span class="orb" title="Kubernetes"
+              ><i data-icon="k8s"></i><span class="tip">Kubernetes</span></span
+            >
+            <span class="orb" title="Python"
+              ><i data-icon="python"></i><span class="tip">Python</span></span
+            >
+            <span class="orb" title="GitHub"
+              ><i data-icon="github"></i><span class="tip">GitHub</span></span
+            >
+            <span class="orb" title="Java"
+              ><i data-icon="java"></i><span class="tip">Java</span></span
+            >
+            <span class="orb" title="JavaScript"
+              ><i data-icon="js"></i><span class="tip">JavaScript</span></span
+            >
+            <span class="orb" title="SQL"
+              ><i data-icon="u_database"></i><span class="tip">SQL</span></span
+            >
+            <span class="orb" title="Cloud"
+              ><i data-icon="u_cloud"></i><span class="tip">Cloud</span></span
+            >
+          </div>
+        </header>
+      </div>
+
+      <div class="wrap">
+        <!-- ================= ABOUT ================= -->
+        <section class="sec" id="about" data-h="1">
+          <div class="head">
+            <!-- MODIFY: small label above the heading, then the big heading and the intro sentence below it -->
+            <div class="kicker">About</div>
+            <h2 class="split">A little more about me</h2>
+          </div>
+          <div class="bento">
+            <!-- MODIFY: ABOUT CARD (three tabs). Each tab button (st0..st2) pairs with the panel of the same number (sp0..sp2).
+           COPY a button AND its panel (keep ids and data-i in sequence) to add a tab. -->
+            <div class="tile s8 item sumtile" id="sum" data-h="1">
+              <div class="sumtabs" role="tablist" aria-label="Summary">
+                <button
+                  class="stab on"
+                  role="tab"
+                  id="st0"
+                  aria-selected="true"
+                  aria-controls="sp0"
+                  data-i="0"
+                  type="button"
+                >
+                  <i data-icon="u_briefcase"></i><span>Experience</span>
+                </button>
+                <button
+                  class="stab"
+                  role="tab"
+                  id="st1"
+                  aria-selected="false"
+                  aria-controls="sp1"
+                  data-i="1"
+                  tabindex="-1"
+                  type="button"
+                >
+                  <i data-icon="u_target"></i><span>What I'm after</span>
+                </button>
+                <button
+                  class="stab"
+                  role="tab"
+                  id="st2"
+                  aria-selected="false"
+                  aria-controls="sp2"
+                  data-i="2"
+                  tabindex="-1"
+                  type="button"
+                >
+                  <i data-icon="u_trophy"></i><span>Beyond code</span>
+                </button>
+              </div>
+              <div class="sumbar" aria-hidden="true"><i id="sumprog"></i></div>
+              <div class="sumpanels">
+                <div
+                  class="sp on"
+                  role="tabpanel"
+                  id="sp0"
+                  aria-labelledby="st0"
+                >
+                  <p class="big">
+                    I joined as an intern and ended the year as a lead
+                    developer.
+                  </p>
+                  <p>
+                    Twelve months at Stralynn Consulting Services across two
+                    roles. I built 8+ ML models and 5 AI agents, shipped React
+                    prototypes and deployed production services with Docker on
+                    Google Cloud.
+                  </p>
+                  <!-- MODIFY: TENURE BAR. One <i> per role; data-months = how long (bar width is proportional).
+                 COPY an <i> to add a role. The month numbers below the bar are generated automatically. -->
+                  <div class="tline" id="tenure">
+                    <div class="trk">
+                      <i data-months="4">Product Developer</i
+                      ><i data-months="8">AI Developer, lead developer</i>
+                    </div>
+                    <div class="tmon" aria-hidden="true"></div>
+                  </div>
+                </div>
+                <div class="sp" role="tabpanel" id="sp1" aria-labelledby="st1">
+                  <p class="big">Real products, good mentors, room to grow.</p>
+                  <p>
+                    I'm looking for an internship or junior role where I can
+                    work on real-world projects, learn from experienced
+                    engineers and strengthen my core foundations, with a
+                    long-term career in technology in mind.
+                  </p>
+                  <!-- MODIFY / COPY: checklist items -->
+                  <ul class="chk">
+                    <li><i data-icon="u_check"></i>Real-world projects</li>
+                    <li><i data-icon="u_check"></i>Industry mentorship</li>
+                    <li><i data-icon="u_check"></i>Strong core foundations</li>
+                    <li>
+                      <i data-icon="u_check"></i>A long-term career in tech
+                    </li>
+                  </ul>
+                </div>
+                <div class="sp" role="tabpanel" id="sp2" aria-labelledby="st2">
+                  <p class="big">
+                    15+ hackathons, 30+ events, and a life outside code.
+                  </p>
+                  <p>
+                    I have taken part in more than 15 hackathons and attended
+                    more than 30 networking events. Away from the keyboard I
+                    play chess, play music and write.
+                  </p>
+                  <div class="tags">
+                    <span class="tag"
+                      ><i data-icon="u_trophy"></i>Hackathons</span
+                    ><span class="tag"
+                      ><i data-icon="u_users"></i>Networking events</span
+                    ><span class="tag"><i data-icon="u_chess"></i>Chess</span
+                    ><span class="tag"><i data-icon="u_music"></i>Music</span
+                    ><span class="tag"><i data-icon="u_pen"></i>Writing</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- MODIFY / COPY: small tiles. data-h picks the accent colour (1 to 6). data-count animates a number. -->
+            <div class="tile s4 item lang" data-h="3">
+              <span class="kk">Languages</span>
+              <div class="hello">
+                <div><b>Hello</b><span>English</span></div>
+                <div><b>नमस्ते</b><span>Hindi</span></div>
+                <div><b>నమస్కారం</b><span>Telugu</span></div>
+                <div><b>नमस्कार</b><span>Marathi</span></div>
+              </div>
+            </div>
+            <div class="tile s4 item" data-h="4">
+              <span class="kk">Currently</span>
+              <a class="cur-link" href="#education"
+                ><span
+                  ><b>BTech, AI &amp; Data Science</b
+                  ><small>MIT World Peace University, Pune</small></span
+                ><i data-icon="u_arrowr"></i
+              ></a>
+              <a class="cur-link" href="#research"
+                ><span
+                  ><b>Deepfake detection research</b
+                  ><small
+                    ><span class="status sm">In progress</span>Vision
+                    Transformers, medical imaging</small
+                  ></span
+                ><i data-icon="u_arrowr"></i
+              ></a>
+            </div>
+            <div class="tile s4 item bigstat" data-h="2">
+              <span class="kk">Hackathons</span>
+              <b data-count="15" data-suffix="+">15+</b>
+              <p>Hackathons so far</p>
+              <span class="more">and still counting</span>
+              <span class="pips sm" data-n="15" data-open="3"></span>
+            </div>
+            <div class="tile s4 item bigstat" data-h="5">
+              <span class="kk">Networking</span>
+              <b data-count="30" data-suffix="+">30+</b>
+              <p>Networking events so far</p>
+              <span class="more">and still counting</span>
+              <span class="pips sm" data-n="30" data-open="3"></span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= SCROLLING STRIP (MODIFY the words inside the span) ================= -->
+      <div class="big-marquee" aria-hidden="true">
+        <div class="track" id="track">
+          <span
+            >Machine Learning <i data-icon="u_sparkle"></i> AI Agents
+            <i data-icon="u_sparkle"></i> Full-Stack
+            <i data-icon="u_sparkle"></i> Cloud
+            <i data-icon="u_sparkle"></i> System Design
+            <i data-icon="u_sparkle"></i
+          ></span>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <!-- ================= PROJECTS (cards come from js/content/projects.js) ================= -->
+        <section class="sec" id="projects" data-h="2">
+          <div class="head">
+            <!-- MODIFY: small label above the heading, then the big heading and the intro sentence below it -->
+            <div class="kicker">Projects</div>
+            <h2 class="split">Selected work</h2>
+            <p class="sec-intro">
+              Drag, scroll or use the arrows. The previews are illustrations of
+              each project, not screenshots.
+            </p>
+          </div>
+          <div class="glider item">
+            <div class="gbar">
+              <div class="gprog" aria-hidden="true"><i id="gthumb"></i></div>
+              <div class="gbtns">
+                <button
+                  class="icon-btn"
+                  id="gprev"
+                  type="button"
+                  aria-label="Previous projects"
+                >
+                  <span class="flipx"><i data-icon="u_arrowr"></i></span>
+                </button>
+                <button
+                  class="icon-btn"
+                  id="gnext"
+                  type="button"
+                  aria-label="Next projects"
+                >
+                  <i data-icon="u_arrowr"></i>
+                </button>
+              </div>
+            </div>
+            <!-- KEEP: project cards are generated here from js/content/projects.js (add or edit projects there) -->
+            <div
+              class="gtrack"
+              id="gtrack"
+              tabindex="0"
+              aria-label="Projects, scrolls horizontally"
+            ></div>
+          </div>
+        </section>
+
+        <!-- ================= EXPERIENCE ================= -->
+        <section class="sec" id="experience" data-h="3">
+          <div class="split-layout">
+            <div class="sticky">
+              <!-- MODIFY: small label above the heading, then the big heading and the intro sentence below it -->
+              <div class="kicker">Experience</div>
+              <h2 class="split">Where I have shipped</h2>
+              <p class="sec-intro">
+                One company, two roles in 2025: from product intern to lead
+                developer on production AI services.
+              </p>
+              <!-- MODIFY / COPY: stat tiles (they sit two per row and re-flow by themselves) -->
+              <div class="xstats">
+                <div class="tile xs item" data-h="3">
+                  <span class="kk">Experience</span
+                  ><b data-count="12" data-suffix=" mo">12 mo</b>
+                  <p>Industry experience across two roles, 2025.</p>
+                  <span class="pips sm" data-n="12"></span>
+                </div>
+                <div class="tile xs item" data-h="1">
+                  <span class="kk">ML models</span
+                  ><b data-count="8" data-suffix="+">8+</b>
+                  <p>Models built and delivered.</p>
+                  <span class="pips sm" data-n="8" data-open="1"></span>
+                </div>
+                <div class="tile xs item" data-h="2">
+                  <span class="kk">AI agents</span
+                  ><b data-count="5" data-suffix="">5</b>
+                  <p>Agents shipped to production.</p>
+                  <span class="pips sm" data-n="5"></span>
+                </div>
+                <div class="tile xs item" data-h="4">
+                  <span class="kk">Role</span><b>Lead</b>
+                  <p>Developer on AI, backend and deployment.</p>
+                </div>
+              </div>
+            </div>
+            <div class="rcol">
+              <!-- MODIFY: EXPERIENCE TIMELINE. COPY one <article> to add a job, delete one to remove it (newest first).
+           Inside each article:  <h3> = job title   |   <span class="when"> = dates   |   <div class="org"> = company, type, place
+           <ul><li> = achievement bullets (add or delete <li>)   |   <div class="tags"> = skill pills (a name inside data-icon shows its logo)
+           <span class="tl-node"> = the round icon on the line (change the data-icon name) -->
+              <div class="timeline" id="tl1">
+                <div class="tl-rail"></div>
+                <div class="tl-line"></div>
+                <article class="tl-item item">
+                  <span class="tl-node"><i data-icon="u_code"></i></span>
+                  <div class="tl-top">
+                    <h3>AI Developer</h3>
+                    <span class="when">May 2025 – Dec 2025</span>
+                  </div>
+                  <div class="org">
+                    Stralynn Consulting Services, Inc · Part time · Remote
+                  </div>
+                  <ul>
+                    <li>
+                      Delivered end-to-end AI solutions: 8+ ML models and 5 AI
+                      agents, with React prototypes and production services
+                      deployed in Docker on Google Cloud Platform.
+                    </li>
+                    <li>
+                      Defined the system architecture and led technical
+                      execution across AI, backend and deployment workflows as a
+                      lead developer.
+                    </li>
+                  </ul>
+                  <div class="tags">
+                    <span class="tag"><i data-icon="python"></i>Python</span
+                    ><span class="tag"><i data-icon="pytorch"></i>PyTorch</span
+                    ><span class="tag"><i data-icon="react"></i>React.js</span
+                    ><span class="tag"><i data-icon="u_box"></i>Docker</span
+                    ><span class="tag"><i data-icon="u_cloud"></i>GCP</span>
+                  </div>
+                </article>
+                <article class="tl-item item">
+                  <span class="tl-node"><i data-icon="u_chart"></i></span>
+                  <div class="tl-top">
+                    <h3>Product Developer using AI</h3>
+                    <span class="when">Jan 2025 – Apr 2025</span>
+                  </div>
+                  <div class="org">
+                    Stralynn Consulting Services, Inc · Internship · Remote
+                  </div>
+                  <ul>
+                    <li>
+                      Built ML solutions for lead analysis and customer
+                      intelligence, including 8+ models, UI prototypes and core
+                      CRM components.
+                    </li>
+                    <li>
+                      Owned feature delivery and coordinated across teams,
+                      contributing to product demos and positioning.
+                    </li>
+                  </ul>
+                  <div class="tags">
+                    <span class="tag"><i data-icon="python"></i>Python</span
+                    ><span class="tag">Machine Learning</span
+                    ><span class="tag">JavaScript</span
+                    ><span class="tag"><i data-icon="u_database"></i>SQL</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= EDUCATION ================= -->
+        <section class="sec" id="education" data-h="4">
+          <div class="split-layout">
+            <div class="sticky">
+              <!-- MODIFY: small label above the heading, then the big heading and the intro sentence below it -->
+              <div class="kicker">Education</div>
+              <h2 class="split">Where I learn</h2>
+              <p class="sec-intro">
+                A diploma and a degree in AI and data science at the same
+                university, with three years as class representative along the
+                way.
+              </p>
+            </div>
+            <div class="rcol">
+              <!-- MODIFY: EDUCATION TIMELINE. COPY one <article> to add a school or course (same fields as the experience timeline:
+           <h3> = degree, <span class="when"> = dates, <div class="org"> = university and grade, <li> = notes). -->
+              <div class="timeline" id="tl2">
+                <div class="tl-rail"></div>
+                <div class="tl-line"></div>
+                <article class="tl-item item">
+                  <span class="tl-node"><i data-icon="u_cap"></i></span>
+                  <div class="tl-top">
+                    <h3>BTech, Computer Science (AI &amp; Data Science)</h3>
+                    <span class="when">Aug 2025 – Jun 2028</span>
+                  </div>
+                  <div class="org">
+                    MIT World Peace University, Pune · CGPA 8.4 / 10
+                  </div>
+                  <ul>
+                    <li>
+                      Advanced undergraduate study focused on AI, data science
+                      and scalable software systems.
+                    </li>
+                  </ul>
+                </article>
+                <article class="tl-item item">
+                  <span class="tl-node"><i data-icon="u_code"></i></span>
+                  <div class="tl-top">
+                    <h3>Diploma, Computer Science (AI &amp; Data Science)</h3>
+                    <span class="when">Aug 2022 – Jun 2025</span>
+                  </div>
+                  <div class="org">
+                    MIT World Peace University, Pune · CGPA 8.8 / 10
+                  </div>
+                  <ul>
+                    <li>
+                      Built programming foundations in C, C++, Java, Python, SQL
+                      and JavaScript through coursework and practical projects.
+                    </li>
+                    <li>
+                      Served as Class Representative for three years,
+                      coordinating between students and academic staff.
+                    </li>
+                  </ul>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= RESEARCH (cards come from js/content/papers.js) ================= -->
+        <section class="sec" id="research" data-h="6">
+          <div class="split-layout">
+            <div class="sticky">
+              <!-- MODIFY: small label above the heading, then the big heading and the intro sentence below it -->
+              <div class="kicker">Research</div>
+              <h2 class="split">Always asking the next question</h2>
+              <p class="sec-intro">
+                I do research alongside my studies and my projects. My first
+                paper is out with IEEE, and I am already working on the next
+                one: applying Vision Transformers to medical imaging.
+              </p>
+            </div>
+            <!-- KEEP: research paper cards are generated here from js/content/papers.js. To add a paper, its PDF or its IEEE link,
+           edit that file (it has a step-by-step guide and a ready-to-copy template). -->
+            <div class="papers" id="papers"></div>
+          </div>
+        </section>
+
+        <!-- ================= SKILLS AND CERTIFICATIONS (lists come from js/content/skills-and-certs.js) ================= -->
+        <section class="sec" id="skills" data-h="5">
+          <div class="head">
+            <!-- MODIFY: small label above the heading, then the big heading and the intro sentence below it -->
+            <div class="kicker">Skills and certifications</div>
+            <h2 class="split">What I use, and what I have earned</h2>
+            <p class="sec-intro">
+              Hover or tap an item to see where I used it, or to open the
+              certificate. Use the arrows or the mouse wheel to scroll.
+            </p>
+          </div>
+          <!-- KEEP: the two lists below are filled by js/content/skills-and-certs.js (that is where you add skills and certificates,
+         and where certificate PROVIDER names go). Change only the headings and icons here. -->
+          <div class="dual">
+            <div class="item">
+              <div class="subrow">
+                <h3 class="sub">
+                  <span class="chip"><i data-icon="u_layers"></i></span>Skills
+                </h3>
+                <div class="vctl">
+                  <button
+                    class="icon-btn"
+                    type="button"
+                    data-for="vs"
+                    data-dir="-1"
+                    aria-label="Scroll skills up"
+                  >
+                    <span class="up"><i data-icon="u_down"></i></span></button
+                  ><button
+                    class="icon-btn"
+                    type="button"
+                    data-for="vs"
+                    data-dir="1"
+                    aria-label="Scroll skills down"
+                  >
+                    <i data-icon="u_down"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="vloop" id="vs">
+                <div class="vwin"><div class="vtrack" id="vstrack"></div></div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="subrow">
+                <h3 class="sub">
+                  <span class="chip"><i data-icon="u_award"></i></span
+                  >Certifications
+                </h3>
+                <div class="vctl">
+                  <button
+                    class="icon-btn"
+                    type="button"
+                    data-for="vc"
+                    data-dir="-1"
+                    aria-label="Scroll certifications up"
+                  >
+                    <span class="up"><i data-icon="u_down"></i></span></button
+                  ><button
+                    class="icon-btn"
+                    type="button"
+                    data-for="vc"
+                    data-dir="1"
+                    aria-label="Scroll certifications down"
+                  >
+                    <i data-icon="u_down"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="vloop" id="vc">
+                <div class="vwin">
+                  <div class="vtrack rev" id="vctrack"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= CONTACT ================= -->
+        <section class="sec" id="contact">
+          <div class="contact item">
+            <!-- MODIFY: small label above the heading, then the big heading and the intro sentence below it -->
+            <div class="kicker">Contact</div>
+            <h2 class="split">Let's build something together.</h2>
+            <p class="sec-intro">
+              I am open to internships and junior roles in AI and full-stack
+              development. Email is the quickest way to reach me.
+            </p>
+            <!-- MODIFY: email (also used by the Copy button) and social links; COPY a link button to add one -->
+            <div class="contact-row">
+              <!-- MODIFY: your email address (it is what the Copy button copies) -->
+              <div class="mail">
+                <code id="addr">swayamprakashpatro@gmail.com</code
+                ><button class="btn mag" id="copy" type="button">
+                  <i data-icon="u_copy"></i><span id="copy-t">Copy email</span>
+                </button>
+              </div>
+              <!-- MODIFY href of each icon button. COPY one to add a profile; aria-label is the name screen readers announce -->
+              <div class="socials">
+                <a
+                  class="icon-btn mag"
+                  href="https://in.linkedin.com/in/swayamprakashpatro"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="LinkedIn"
+                  ><i data-icon="linkedin"></i
+                ></a>
+                <a
+                  class="icon-btn mag"
+                  href="https://github.com/SwayamprakashPatro"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="GitHub"
+                  ><i data-icon="github"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ================= FOOTER (MODIFY the year and name) ================= -->
+    <footer>
+      <div class="wrap">
+        <!-- MODIFY: year and name -->
+        <span>© 2026 Swayamprakash Patro</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+
+    <!-- ============ SCRIPTS ============
+     Order matters. 1) libraries  2) core  3) content (your text)  4) drawings  5) hero  6) sections  7) effects -->
+    <!-- 1. Libraries (local copies: Three.js r128, GSAP 3.12.5) -->
+    <script src="assets/vendor/three.min.js"></script>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/vendor/ScrollTrigger.min.js"></script>
+
+    <!-- 2. Core: shared helpers, icon library, template helpers -->
+    <script src="js/core/dom-and-theme.js"></script>
+    <script src="js/core/icon-library.js"></script>
+    <script src="js/core/template-helpers.js"></script>
+
+    <!-- 3. CONTENT you edit: typed titles, projects, papers, skills and certifications -->
+    <script src="js/content/typed-roles.js"></script>
+    <script src="js/content/projects.js"></script>
+    <script src="js/content/papers.js"></script>
+    <script src="js/content/skills-and-certs.js"></script>
+
+    <!-- 4. Drawings used by the cards -->
+    <script src="js/art/project-previews.js"></script>
+    <script src="js/art/paper-previews.js"></script>
+
+    <!-- 5. Page structure and hero -->
+    <script src="js/layout/headings-and-pips.js"></script>
+    <script src="js/hero/marquee.js"></script>
+    <script src="js/hero/typed-role.js"></script>
+    <script src="js/hero/orbit.js"></script>
+    <script src="js/hero/network-sphere.js"></script>
+
+    <!-- 6. Sections -->
+    <script src="js/sections/about-tabs.js"></script>
+    <script src="js/sections/projects-carousel.js"></script>
+    <script src="js/sections/research-papers.js"></script>
+    <script src="js/sections/skills-loops.js"></script>
+    <script src="js/sections/contact.js"></script>
+
+    <!-- 7. Effects and nav (last) -->
+    <script src="js/effects/scroll-animations.js"></script>
+    <script src="js/layout/nav.js"></script>
+  </body>
+</html>

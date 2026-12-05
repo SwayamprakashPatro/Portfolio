@@ -1,0 +1,565 @@
+/* ==============================================================
+   08-about-experience-education.css: ABOUT, EXPERIENCE AND EDUCATION
+   MODIFY the About card, "Currently" tiles, tenure bar and the two timelines.
+   ============================================================== */
+
+/* "CURRENTLY" tiles in About: clickable cards that jump to a section */
+.cur-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-2);
+  text-decoration: none;
+  color: var(--ink);
+  transition:
+    border-color 0.2s,
+    transform 0.25s,
+    background 0.2s;
+}
+.cur-link:first-of-type {
+  margin-top: 1rem;
+}
+.cur-link b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.cur-link small {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.cur-link .ic {
+  color: var(--accent);
+  flex: none;
+  transition: transform 0.25s;
+}
+.cur-link:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.cur-link:hover .ic {
+  transform: translateX(4px);
+}
+
+/* Big number tiles (15+, 30+) and their "and still counting" line */
+.bigstat .more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.bigstat .more::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: livep 1.6s ease-in-out infinite;
+}
+@keyframes livep {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* ABOUT GRID: tiles of different widths (.s4, .s5, .s7, .s8 = how many of 12 columns they take) */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1rem;
+}
+.tile {
+  position: relative;
+  overflow: hidden;
+  padding: 1.7rem;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s,
+    border-color 0.3s;
+}
+.tile:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+.tile.s8 {
+  grid-column: span 8;
+}
+.tile.s7 {
+  grid-column: span 7;
+}
+.tile.s5 {
+  grid-column: span 5;
+}
+.tile.s4 {
+  grid-column: span 4;
+}
+.tile h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-top: 1rem;
+}
+.tile p {
+  color: var(--muted);
+  margin-top: 0.5rem;
+}
+.tile .big {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.tile .big em {
+  font-style: normal;
+}
+.kk {
+  color: color-mix(in srgb, var(--accent-ink) 82%, transparent);
+}
+.kk {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+}
+
+/* LANGUAGES tile: greeting in each language */
+.hello {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+  gap: 0.8rem;
+  margin-top: 1.2rem;
+  flex: 1;
+}
+.tile.lang {
+  display: flex;
+  flex-direction: column;
+}
+.hello div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.hello div {
+  padding: 0.8rem 1rem;
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+.hello b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.hello span {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+}
+.flist {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  gap: 0.7rem;
+}
+.flist li {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+}
+.flist .ic {
+  color: var(--accent);
+  font-size: 1.15rem;
+}
+.time {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  margin-top: 0.8rem;
+}
+@media (max-width: 960px) {
+  .tile.s8,
+  .tile.s7,
+  .tile.s5,
+  .tile.s4 {
+    grid-column: span 12;
+  }
+}
+/* Timeline */
+
+/* TIMELINES (Experience and Education): vertical line (.tl-rail background, .tl-line animated fill) and entries (.tl-item) */
+.timeline {
+  position: relative;
+  padding-left: 3.6rem;
+}
+.tl-rail,
+.tl-line {
+  position: absolute;
+  left: 1.3rem;
+  top: 0.8rem;
+  bottom: 0.8rem;
+  width: 2px;
+  border-radius: 2px;
+}
+.tl-rail {
+  background: var(--line);
+}
+.tl-line {
+  background: linear-gradient(var(--accent), var(--accent-2));
+  transform-origin: top;
+}
+.tl-item {
+  position: relative;
+  padding: 1.7rem;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  transition:
+    box-shadow 0.3s,
+    border-color 0.3s;
+}
+.tl-item + .tl-item {
+  margin-top: 1.2rem;
+}
+.tl-item:hover {
+  box-shadow: var(--shadow);
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
+}
+
+/* Round icon sitting on the timeline for each entry */
+.tl-node {
+  position: absolute;
+  left: -3.6rem;
+  top: 1.5rem;
+  width: 2.7rem;
+  height: 2.7rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  font-size: 1.05rem;
+}
+
+/* Entry header: title (h3) and dates (.when) */
+.tl-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1.5rem;
+  align-items: center;
+}
+.tl-item h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+.when {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  white-space: nowrap;
+}
+
+/* Company / university line under the title */
+.org {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 0.2rem;
+}
+.tl-item ul {
+  margin: 1rem 0 0;
+  padding-left: 1.1rem;
+}
+.tl-item li {
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+.tl-item li::marker {
+  color: var(--accent);
+}
+.kpis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+}
+.kpi {
+  padding: 0.5rem 0.9rem;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+@media (max-width: 560px) {
+  .timeline {
+    padding-left: 2.7rem;
+  }
+  .tl-rail,
+  .tl-line {
+    left: 0.85rem;
+  }
+  .tl-node {
+    left: -2.75rem;
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+  .tl-item {
+    padding: 1.25rem;
+  }
+}
+/* About: dynamic summary, big-number tiles, highlights */
+
+/* ABOUT CARD with tabs: .sumtabs buttons, .sumbar auto-advance progress line, .sp panels (.sp.on is the visible one) */
+.sumtile {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+.sumtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.stab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition:
+    color 0.25s,
+    background 0.25s,
+    border-color 0.25s;
+}
+.stab:hover {
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
+}
+.stab.on {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+}
+.sumbar {
+  height: 2px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+.sumbar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+.sumpanels {
+  display: grid;
+}
+.sp {
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition:
+    opacity 0.4s,
+    transform 0.4s,
+    visibility 0s 0.4s;
+}
+.sp.on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.45s 0.1s,
+    transform 0.45s 0.1s,
+    visibility 0s;
+}
+.sp p + p {
+  margin-top: 0.9rem;
+}
+.sp .tags {
+  margin-top: 1.3rem;
+}
+
+/* TENURE BAR: see comment below; .tmon is the month-number scale */
+.tline {
+  margin-top: 1.5rem;
+}
+/* Tenure bar: each <i> is one role; its width is its number of months (data-months in the HTML).
+   Colours cycle by position, so a third or fourth role just works. */
+.trk {
+  display: flex;
+  gap: 3px;
+}
+.trk i {
+  --tc: var(--c3);
+  flex: var(--months, 1) 1 0;
+  min-width: 0;
+  display: block;
+  font-style: normal;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: color-mix(in srgb, var(--tc) 25%, var(--surface));
+  border: 1px solid var(--tc);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.trk i:nth-child(6n + 2) {
+  --tc: var(--c2);
+}
+.trk i:nth-child(6n + 3) {
+  --tc: var(--c4);
+}
+.trk i:nth-child(6n + 4) {
+  --tc: var(--c5);
+}
+.trk i:nth-child(6n + 5) {
+  --tc: var(--c1);
+}
+.trk i:nth-child(6n + 6) {
+  --tc: var(--c6);
+}
+.sp.on .trk i {
+  transform: scaleX(1);
+}
+.sp.on .trk i:nth-child(n + 2) {
+  transition-delay: 0.35s;
+}
+.tcap {
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.sp .tcap + .tcap {
+  display: none;
+}
+/* Month numbers under the tenure bar (generated by the script from the months above) */
+.tmon {
+  display: flex;
+  gap: 3px;
+  margin-top: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--muted);
+  text-align: center;
+}
+.tmon span {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Checklist grid in the "What I'm after" tab; items fade in one after another */
+.chk {
+  list-style: none;
+  padding: 0;
+  margin: 1.4rem 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+.chk li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-weight: 500;
+  font-size: 0.94rem;
+  opacity: 0;
+  transform: translateY(8px);
+}
+.chk .ic {
+  color: var(--accent);
+}
+.sp.on .chk li {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.4s,
+    transform 0.4s;
+  transition-delay: calc(var(--i) * 0.1s + 0.25s);
+}
+@media (max-width: 560px) {
+  .chk {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The big animated number */
+.bigstat b {
+  display: block;
+  margin-top: 0.7rem;
+  font-family: var(--font-display);
+  font-size: clamp(3.6rem, 6vw, 5.2rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(95deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.bigstat .pips {
+  margin-top: 1rem;
+}
+.tile .tags {
+  margin-top: 1.1rem;
+}

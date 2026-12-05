@@ -1,0 +1,302 @@
+/* ==============================================================
+   09-projects.css: PROJECTS CAROUSEL
+   MODIFY project card size and the carousel. Card content comes from js/content/projects.js.
+   ============================================================== */
+
+/* PROJECT CAROUSEL wrapper: .gbar (arrow buttons), .gtrack (the scrolling row of cards) */
+.glider {
+  position: relative;
+}
+.gbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.5rem;
+  margin-bottom: 1.2rem;
+}
+/* Carousel position line. Hidden on purpose (it looked like a scroll bar).
+   MODIFY: delete the display:none line to show it again. */
+.gprog {
+  display: none;
+  position: relative;
+  flex: 1;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+.gprog i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 30%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition:
+    left 0.15s linear,
+    width 0.2s;
+}
+.gbtns {
+  display: flex;
+  gap: 0.5rem;
+}
+.gbtns .icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  transform: none;
+  border-color: var(--line);
+  color: var(--ink);
+}
+.flipx {
+  display: grid;
+  transform: scaleX(-1);
+}
+
+/* Scrolling row. Snaps card by card; scrollbar hidden; .drag is added while you drag with the mouse */
+.gtrack {
+  display: flex;
+  gap: 1.2rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.4rem 0 1.4rem;
+  margin-inline: -0.2rem;
+  padding-inline: 0.2rem;
+  cursor: grab;
+  outline-offset: 6px;
+}
+.gtrack::-webkit-scrollbar {
+  display: none;
+}
+.gtrack.drag {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+
+/* PROJECT CARD: width (3 per row on wide screens, 2 then 1 on smaller), preview on top, text below */
+.proj {
+  flex: 0 0 calc((100% - 2.4rem) / 3 - 2.5rem);
+  min-width: 17rem;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s,
+    border-color 0.3s;
+}
+.proj:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
+}
+
+/* Text part of a card: label, title, description, tags */
+.pbody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0.3rem 0.6rem 0.6rem;
+  flex: 1;
+}
+.pbody h3 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  min-height: 2.3em;
+}
+.pbody p {
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.55;
+  min-height: 6.2em;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.pbody .tags {
+  margin-top: 0;
+  align-content: flex-start;
+  min-height: 4.1rem;
+}
+.pfoot-links {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Card footer with the Live site / Source buttons */
+.pfoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+@media (max-width: 1100px) {
+  .proj {
+    flex-basis: calc((100% - 1.2rem) / 2 - 1.5rem);
+  }
+}
+@media (max-width: 640px) {
+  .proj {
+    flex-basis: 84%;
+  }
+}
+/* Preview frame: one pattern for every project. Add a new kind in PV() or fall back to "generic". */
+
+/* PREVIEW WINDOW: the dark mock window with the illustration inside (.pv-bar = title bar, .pv-body = drawing) */
+.pv {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  background: var(--viz);
+  border: 1px solid var(--viz-line);
+  overflow: hidden;
+  color: var(--viz-ink);
+}
+.pv::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(color-mix(in srgb, var(--accent) 38%, transparent) 1px, transparent 1.2px);
+  background-size: 20px 20px;
+  opacity: 0.3;
+}
+.pv-bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 2rem;
+  padding: 0 0.8rem;
+  border-bottom: 1px solid var(--viz-line);
+  background: rgba(0, 0, 0, 0.18);
+}
+.pv-bar i {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #3b444a;
+}
+.pv-bar span {
+  margin-left: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.04em;
+  color: #8b9a9f;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pv-body {
+  position: absolute;
+  inset: 2rem 0 0 0;
+  color: var(--accent);
+}
+.pv-body svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.pv-note {
+  position: absolute;
+  right: 0.8rem;
+  top: 0.62rem;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6f7f85;
+}
+
+/* Small animations used by the illustrations (scan line, moving dashes, pulsing squares) */
+.scan {
+  animation: scan 3.6s ease-in-out infinite;
+}
+@keyframes scan {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(170px);
+  }
+}
+.dash {
+  stroke-dasharray: 7 8;
+  animation: dashmove 3s linear infinite;
+}
+@keyframes dashmove {
+  to {
+    stroke-dashoffset: -30;
+  }
+}
+.pt {
+  animation: pt 3.2s ease-in-out infinite;
+}
+@keyframes pt {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ---------- Illustration colours (used by the drawings in js/art/*.js) ----------
+   MODIFY: change a value here to recolour every project and paper preview. */
+:root {
+  --art-line: #2f3d45;
+  --art-line-2: #2c3a41;
+  --art-mute: #3b4a52;
+  --art-panel: #131c21;
+  --art-panel-2: #17262d;
+  --art-panel-3: #1d2a31;
+  --art-ink: #101619;
+  --art-text: #73878e;
+  --art-edge: #4d8190;
+  --art-edge-2: #34525a;
+  --art-soft: #8fb1bb;
+  --art-soft-2: #8fa3a9;
+  --art-hi: #cfe3e8;
+  --art-blue: #7d9be0;
+  --art-teal: #3f8aa0;
+  --art-ok-dark: #0d211d;
+  --art-ok-dark-50: rgba(13, 33, 29, 0.5);
+  --art-white-15: rgba(255, 255, 255, 0.15);
+  --art-tint-18: rgba(143, 200, 210, 0.18);
+  --art-tint-16: rgba(143, 200, 210, 0.16);
+  --art-tint-14: rgba(143, 200, 210, 0.14);
+  --art-tint-12: rgba(143, 200, 210, 0.12);
+  --art-tint-10: rgba(143, 200, 210, 0.1);
+  --art-tint-08: rgba(143, 200, 210, 0.08);
+  --art-paper-line: #33454c;
+}
+/* Paper-preview squares pulse one after another */
+.pt.d1 {
+  animation-delay: 0.4s;
+}
+.pt.d2 {
+  animation-delay: 0.8s;
+}
+.pt.d3 {
+  animation-delay: 1.2s;
+}
+.pt.d4 {
+  animation-delay: 1.6s;
+}

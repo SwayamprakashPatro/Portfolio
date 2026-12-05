@@ -1,0 +1,121 @@
+/* ==============================================================
+   07-section-layout.css: SECTION LAYOUT
+   MODIFY spacing and headings shared by every section (kicker, title, intro, two-column layout).
+   ============================================================== */
+
+/* Big marquee */
+
+/* BIG SCROLLING WORDS STRIP between About and Projects */
+.big-marquee {
+  margin-inline: calc(50% - 50vw);
+  margin-block: 4.5rem 1rem;
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  padding-block: 1.1rem;
+}
+.big-marquee {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.big-marquee.drag {
+  cursor: grabbing;
+}
+.big-marquee .track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.big-marquee span {
+  display: inline-flex;
+  align-items: center;
+  gap: 2rem;
+  padding-right: 2rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.2rem, 6vw, 4.6rem);
+  letter-spacing: -0.03em;
+  color: transparent;
+  -webkit-text-stroke: 1.2px color-mix(in srgb, var(--ink) 38%, transparent);
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+.big-marquee span:hover {
+  color: var(--accent);
+  -webkit-text-stroke-color: var(--accent);
+}
+.big-marquee .ic {
+  font-size: 0.5em;
+  color: var(--accent);
+  -webkit-text-stroke: 0;
+  stroke: var(--accent);
+}
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+/* Sections */
+
+/* SECTION HEADINGS shared by every section: .sec h2 title, .sec-intro paragraph, .head block */
+section.sec {
+  padding-block: clamp(4rem, 8vw, 7rem) 0;
+}
+.sec h2 {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+  margin-top: 0.9rem;
+  letter-spacing: -0.035em;
+}
+.sec-intro {
+  color: var(--muted);
+  max-width: 36rem;
+  margin-top: 1.1rem;
+}
+.head {
+  margin-bottom: clamp(2rem, 4vw, 3.2rem);
+  max-width: 48rem;
+}
+
+/* TWO-COLUMN SECTIONS (Experience, Education, Research): sticky heading on the left, content on the right */
+.split-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+.sticky {
+  position: sticky;
+  top: 6.5rem;
+}
+@media (max-width: 900px) {
+  .split-layout {
+    grid-template-columns: 1fr;
+  }
+  .sticky {
+    position: static;
+  }
+}
+
+/* Small pill groups used inside text blocks */
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.6rem;
+}
+.pillm {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 0.88rem;
+}
+.pillm .ic {
+  color: var(--accent);
+}

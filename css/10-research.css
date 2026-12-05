@@ -1,0 +1,148 @@
+/* ==============================================================
+   10-research.css: RESEARCH PAPERS
+   MODIFY paper cards. Content comes from js/content/papers.js.
+   ============================================================== */
+
+/* RESEARCH LIST: cards stacked vertically */
+.papers {
+  display: grid;
+  gap: 1.2rem;
+}
+
+/* PAPER CARD: page preview on the left (.paper), details on the right (.pmeta) */
+.pcard {
+  display: grid;
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+  gap: 1.6rem;
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  transition:
+    box-shadow 0.3s,
+    border-color 0.3s;
+}
+.pcard:hover {
+  box-shadow: var(--shadow);
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
+}
+
+/* The little white "page" preview: .bar = fake text lines, .ph = header label, .pn = page number */
+.paper {
+  position: relative;
+  align-self: start;
+  aspect-ratio: 3 / 4;
+  border-radius: 6px;
+  background: #fafaf7;
+  color: #1c1e20;
+  padding: 0.75rem 0.7rem;
+  box-shadow:
+    0 10px 28px -10px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(0, 0, 0, 0.06);
+  transform: rotate(-2.5deg);
+  transition: transform 0.4s;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  overflow: hidden;
+}
+.pcard:hover .paper {
+  transform: rotate(0deg) translateY(-3px);
+}
+.paper .ph {
+  font-family: var(--font-mono);
+  font-size: 0.38rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.paper .bar {
+  height: 0.3rem;
+  border-radius: 2px;
+  background: #1c1e20;
+}
+.paper .bar.l {
+  background: #c9ccc9;
+  height: 0.22rem;
+}
+.paper svg {
+  color: var(--accent);
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  margin-top: 0.2rem;
+  border-radius: 3px;
+  background: #14171a;
+}
+.paper .pn {
+  margin-top: auto;
+  align-self: center;
+  font-family: var(--font-mono);
+  font-size: 0.38rem;
+  color: #8a8d8a;
+}
+
+/* Details: status + year row, title, abstract, keywords (.tags) and the buttons (.links) */
+.pmeta {
+  min-width: 0;
+}
+.pmeta h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  margin-top: 0.8rem;
+}
+.pmeta p {
+  color: var(--muted);
+  font-size: 0.94rem;
+  margin-top: 0.6rem;
+}
+.pmeta .row2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.pmeta .yr {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+.pmeta .q {
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--line);
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.pmeta .q b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.pmeta .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+@media (max-width: 560px) {
+  .pcard {
+    grid-template-columns: 1fr;
+  }
+  .paper {
+    width: 8.5rem;
+  }
+}
+
+/* Fake text lines on the paper preview: widths are classes so nothing is set inline */
+.paper .bar.w60 {
+  width: 60%;
+}
+.paper .bar.w70 {
+  width: 70%;
+}
+.paper .bar.w85 {
+  width: 85%;
+}

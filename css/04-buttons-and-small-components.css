@@ -1,0 +1,222 @@
+/* ==============================================================
+   04-buttons-and-small-components.css: BUTTONS, TAGS AND SMALL PARTS
+   MODIFY button shapes, tag pills, status pills and icon buttons used all over the site.
+   ============================================================== */
+
+/* ROUND ICON BUTTON (theme toggle, arrows, social icons) */
+.icon-btn {
+  width: 2.4rem;
+  height: 2.4rem;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: none;
+  font-size: 1.02rem;
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    transform 0.2s;
+  flex: none;
+}
+.icon-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+@keyframes blinkp {
+  0%,
+  100% {
+    background: transparent;
+  }
+  50% {
+    background: var(--accent);
+  }
+}
+
+/* Hollow "open" dots in the stat pips */
+.pips i.o {
+  animation: blinkp 1.8s ease-in-out infinite;
+  opacity: 1;
+}
+.pips i.o:nth-last-child(2) {
+  animation-delay: 0.3s;
+}
+.pips i.o:nth-last-child(1) {
+  animation-delay: 0.6s;
+}
+
+/* BUTTONS: .btn = outlined pill, .btn.primary = filled accent, .btn.sm = small */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.8rem 1.3rem;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 0.96rem;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font-family: inherit;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    background 0.2s;
+}
+.btn:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.btn.sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.86rem;
+}
+.btn .ic {
+  transition: transform 0.25s;
+}
+.btn:hover .ic.go {
+  transform: translateX(3px);
+}
+
+/* PIPS: little dot rows under stat tiles (generated from data-n / data-open in the HTML) */
+.pips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 0.7rem;
+  max-width: 100%;
+}
+.pips i {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 2px;
+  background: var(--accent);
+  display: block;
+}
+.pips.sm i {
+  width: 0.34rem;
+  height: 0.34rem;
+}
+.pips i.o {
+  background: transparent;
+  border: 1px solid var(--accent);
+  opacity: 0.5;
+}
+
+/* Rounded icon badge used in list headings */
+.chip {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 1.3rem;
+}
+
+/* KICKER: the small uppercase label above section headings */
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.kicker::before {
+  content: "";
+  width: 1.6rem;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+/* TAGS: technology / keyword pills */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1.2rem;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.tag .ic {
+  color: var(--accent);
+  font-size: 0.98rem;
+}
+/* Status */
+
+/* STATUS PILL ("Published", "In progress") */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.status.pub::before {
+  background: #3fb97a;
+}
+.status::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #e0a93b;
+}
+
+/* PLACEHOLDER pill: shown where a link is still empty ("Source link", "Publication link") so you can spot what to fill in */
+.btn.ph {
+  border-style: dashed;
+  background: transparent;
+  color: var(--muted);
+  pointer-events: none;
+  cursor: default;
+}
+
+/* "Coming soon" pill (for example an article with no PDF yet) */
+.btn.soon {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Small status pill used inside text lines (for example in the "Currently" tile) */
+.status.sm {
+  padding: 0.15rem 0.5rem;
+  font-size: 0.62rem;
+}

@@ -1,0 +1,102 @@
+/* ==============================================================
+   05-stat-tiles.css: STAT TILES
+   MODIFY the number tiles (15+, 30+, 12 mo ...). They reflow automatically when you add or remove a tile in index.html.
+   ============================================================== */
+
+/* STAT TILE GRID: tiles fill the row automatically, so adding or removing a tile just re-flows them */
+.xstats {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 9.5rem), 1fr)
+  ); /* tiles reflow by themselves when you add or remove one */
+  gap: 1rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+/* One stat tile: big number (b), caption (p), pips */
+.xs {
+  padding: 1.3rem 1.3rem 1.2rem;
+  min-width: 0;
+}
+.xs b {
+  display: block;
+  margin-top: 0.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4.4vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(95deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.xs b small {
+  font-size: 0.4em;
+  letter-spacing: 0;
+  font-weight: 600;
+  opacity: 0.8;
+}
+.xs p {
+  margin-top: 0.5rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.xs .pips {
+  margin-top: 0.9rem;
+}
+
+/* Optional progress bar inside a tile */
+.gauge {
+  height: 0.45rem;
+  margin-top: 0.9rem;
+  border-radius: 99px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.gauge i {
+  display: block;
+  height: 100%;
+  width: var(--w);
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s;
+}
+.xs.shown .gauge i {
+  transform: scaleX(1);
+}
+/* Stat tiles beside the Experience text: two per row; an odd last tile stretches across */
+
+/* Beside the Experience text the tiles sit two per row */
+.sticky .xstats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.sticky .xstats > .xs:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.sticky .xs {
+  padding: 1.1rem 1.1rem 1rem;
+}
+.rcol {
+  min-width: 0;
+}
+.sticky .xstats {
+  margin: 1.6rem 0 0;
+  gap: 0.8rem;
+}
+.xs b {
+  font-size: clamp(2.2rem, 3.6vw, 3.1rem);
+}
+@media (max-width: 480px) {
+  .xstats {
+    gap: 0.7rem;
+  }
+  .xs {
+    padding: 1rem;
+  }
+}

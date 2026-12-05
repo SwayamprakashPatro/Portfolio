@@ -1,0 +1,240 @@
+/* ==============================================================
+   02-theme-and-base.css: THEME AND BASE
+   MODIFY colours at the top (:root = light, [data-theme="dark"] = dark; --c1..--c6 are the accent palette), fonts (--font-*), page width (--maxw). Also holds the scrollbar-hiding rule.
+   ============================================================== */
+
+/* LIGHT THEME colours. --bg page background, --surface cards, --ink text, --muted grey text, --line borders.
+   --c1..--c6 are the six accent colours used everywhere (MODIFY these to re-colour the site). --maxw = widest the page gets. */
+:root {
+  --bg: #f4f3f0;
+  --surface: #ffffff;
+  --surface-2: #ebeae6;
+  --ink: #16161a;
+  --muted: #585a60;
+  --line: #dcdad5;
+  --c1: #6a58e0;
+  --c2: #e0453d;
+  --c3: #b7740a;
+  --c4: #0e8f7d;
+  --c5: #2563c9;
+  --c6: #c0307f;
+  --accent: var(--c1);
+  --accent-2: var(--c2);
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  --accent-ink: #ffffff;
+  --glass: rgba(244, 243, 240, 0.9);
+  --shadow: 0 1px 2px rgba(22, 22, 26, 0.06), 0 18px 40px -16px rgba(22, 22, 26, 0.22);
+  --viz: #0b0c0f;
+  --viz-line: #272a30;
+  --viz-ink: #d9dce1;
+  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --maxw: 84rem;
+}
+
+/* DARK THEME for visitors whose device is set to dark and who have not pressed the theme button */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #07080a;
+    --surface: #0f1114;
+    --surface-2: #16181c;
+    --ink: #f3f3f1;
+    --muted: #a4a8ae;
+    --line: #24272c;
+    --c1: #9d8cff;
+    --c2: #ff7b72;
+    --c3: #f7b955;
+    --c4: #35d6bd;
+    --c5: #62a8ff;
+    --c6: #f472b6;
+    --accent-ink: #0a0a0c;
+    --glass: rgba(7, 8, 10, 0.88);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 22px 46px -16px rgba(0, 0, 0, 0.75);
+    color-scheme: dark;
+  }
+}
+
+/* DARK THEME when chosen explicitly (the site starts in dark; see js/core/theme-init.js). Same variables as above. */
+:root[data-theme="dark"] {
+  --bg: #07080a;
+  --surface: #0f1114;
+  --surface-2: #16181c;
+  --ink: #f3f3f1;
+  --muted: #a4a8ae;
+  --line: #24272c;
+  --c1: #9d8cff;
+  --c2: #ff7b72;
+  --c3: #f7b955;
+  --c4: #35d6bd;
+  --c5: #62a8ff;
+  --c6: #f472b6;
+  --accent-ink: #0a0a0c;
+  --glass: rgba(7, 8, 10, 0.88);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 22px 46px -16px rgba(0, 0, 0, 0.75);
+  color-scheme: dark;
+}
+/* hue switch: any element with data-h gets that colour as its accent */
+
+/* ACCENT SWITCH: any element with data-h="1".."6" (set in the HTML) re-colours its accents (buttons, dots, icons) from the palette */
+[data-h] {
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, var(--surface));
+}
+[data-h="1"] {
+  --accent: var(--c1);
+  --accent-2: var(--c6);
+}
+[data-h="2"] {
+  --accent: var(--c2);
+  --accent-2: var(--c3);
+}
+[data-h="3"] {
+  --accent: var(--c3);
+  --accent-2: var(--c2);
+}
+[data-h="4"] {
+  --accent: var(--c4);
+  --accent-2: var(--c5);
+}
+[data-h="5"] {
+  --accent: var(--c5);
+  --accent-2: var(--c4);
+}
+[data-h="6"] {
+  --accent: var(--c6);
+  --accent-2: var(--c1);
+}
+* {
+  box-sizing: border-box;
+}
+/* No visible scrollbars anywhere (page, carousels, lists). Scrolling still works with wheel, touch and keys.
+   MODIFY: delete this block if you ever want scrollbars back. */
+html,
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+/* Icons: <i data-icon="name"></i> in the HTML is replaced by an SVG at load; this keeps the layout stable meanwhile */
+[data-icon]:empty {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+}
+
+/* PAGE BASICS: smooth anchor scrolling, space under the fixed nav, no sideways scrolling */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  overflow-x: clip;
+}
+
+/* Body text: font, size, line height and side padding (phone notches respected) */
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.04rem;
+  line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Fills the phone status-bar area at the top so content does not show behind it */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 60;
+  background: var(--bg);
+}
+/* ambient backdrop fills the side margins on wide screens */
+
+/* AMBIENT BACKGROUND: soft coloured glows plus a faint grid behind the whole page */
+.bgfx {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(56rem 34rem at 6% -8%, color-mix(in srgb, var(--c1) 22%, transparent), transparent 70%),
+    radial-gradient(50rem 32rem at 100% 14%, color-mix(in srgb, var(--c2) 15%, transparent), transparent 70%),
+    radial-gradient(48rem 30rem at 94% 62%, color-mix(in srgb, var(--c4) 13%, transparent), transparent 70%),
+    radial-gradient(46rem 30rem at 0% 86%, color-mix(in srgb, var(--c3) 11%, transparent), transparent 70%);
+}
+.bgfx::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  opacity: 0.35;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 20%, transparent 75%);
+}
+
+/* Default element styles: links, paragraphs and headings */
+a {
+  color: inherit;
+}
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  margin: 0;
+  text-wrap: balance;
+  letter-spacing: -0.02em;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* CONTENT WIDTH: centres the page and limits it to --maxw */
+.wrap {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding-inline: clamp(0px, 2vw, 1.5rem);
+}
+
+/* ICONS: every inline SVG icon. .ic = line icon, .ic.fill = solid brand logo. Size follows the surrounding text. */
+.ic {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ic.fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* Heading word reveal: each word is clipped (.w) and slides up (.wi) when the heading appears */
+.w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.wi {
+  display: inline-block;
+}

@@ -1,0 +1,126 @@
+/* ==============================================================
+   12-contact-and-footer.css: CONTACT AND FOOTER
+   MODIFY the contact card, social buttons and footer.
+   ============================================================== */
+
+/* CONTACT CARD */
+.contact {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.6rem, 4vw, 3rem);
+  border-radius: 28px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.contact::before {
+  content: "";
+  position: absolute;
+  width: 40rem;
+  height: 40rem;
+  right: -14rem;
+  top: -18rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 26%, transparent), transparent 66%);
+}
+.contact::after {
+  content: "";
+  position: absolute;
+  width: 30rem;
+  height: 30rem;
+  left: -12rem;
+  bottom: -18rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent-2) 20%, transparent), transparent 66%);
+}
+.contact > * {
+  position: relative;
+  z-index: 1;
+}
+.contact h2 {
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.02;
+  max-width: 22ch;
+  letter-spacing: -0.04em;
+}
+.contact .sec-intro {
+  font-size: 1.1rem;
+}
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem 2rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1.6rem;
+}
+
+/* Email address box + Copy button */
+.mail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.mail code {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  padding: 0.8rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+
+/* Round social icon buttons */
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.socials .icon-btn {
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.15rem;
+}
+
+/* FOOTER bar */
+footer {
+  padding-block: 1.4rem;
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.5rem;
+  align-items: center;
+}
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.2rem;
+}
+footer a {
+  text-decoration: none;
+}
+footer a:hover {
+  color: var(--accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .track,
+  .dot,
+  .scan,
+  .caret,
+  .pt {
+    animation: none;
+  }
+}

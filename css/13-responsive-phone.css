@@ -1,0 +1,70 @@
+/* ==============================================================
+   13-responsive-phone.css: PHONE AND SMALL-SCREEN OVERRIDES
+   Loaded last on purpose so it wins. MODIFY only for tweaks on screens under 560px.
+   ============================================================== */
+
+@media (max-width: 560px) {
+  .hero {
+    padding-top: 6.5rem;
+    gap: 0.5rem;
+  }
+  .cta {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+  .cta .btn {
+    height: 2.8rem;
+    padding-inline: 0.75rem;
+    font-size: 0.85rem;
+    gap: 0.4rem;
+  }
+  .cta .btn.xp,
+  .cta .btn.xp:hover,
+  .cta .btn.xp:focus-visible {
+    grid-template-columns: auto 0fr;
+    column-gap: 0;
+    min-width: 2.8rem;
+    padding: 0 0.75rem;
+  }
+  .cta .btn.xp .t,
+  .cta .btn.xp:hover .t {
+    opacity: 0;
+  }
+  .orbit {
+    --net: 1.02;
+    --me: 60%;
+    --orr: 0.46;
+    width: min(100%, 22rem);
+    margin-top: 0.5rem;
+  }
+  .mail {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .mail code {
+    font-size: 0.82rem;
+    word-break: break-all;
+  }
+  .role {
+    font-size: 1.15rem;
+  }
+  .hero {
+    padding-bottom: 0;
+  }
+}
+@media (max-width: 380px) {
+  .hero h1 {
+    font-size: 2.35rem;
+  }
+  .cta .btn:not(.xp) {
+    font-size: 0;
+    gap: 0;
+    padding: 0;
+    width: 2.8rem;
+    justify-content: center;
+  }
+  .cta .btn:not(.xp) .ic {
+    font-size: 1.2rem;
+  }
+}
